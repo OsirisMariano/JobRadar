@@ -14,8 +14,8 @@ O objetivo é manter a consistência técnica do projeto, documentar os motivos 
 
 | Tecnologia | Finalidade | Situação |
 |---|---|---|
-| Ruby | Linguagem de programação | Definida |
-| Ruby on Rails | Framework principal | Definida |
+| Ruby | Linguagem de programação (3.4.13) | Definida |
+| Ruby on Rails | Framework principal (8.1.4.1) | Definida |
 | SQLite | Banco de dados | Definida |
 | Rails Views | Construção das interfaces | Definida |
 | Hotwire | Interatividade da interface | Definida |
@@ -165,6 +165,18 @@ O ambiente deverá permitir executar a aplicação e os testes sem instalar Ruby
 - Facilitar backups e transporte do ambiente.
 - Separar os dados persistentes dos arquivos temporários do container.
 
+### 3.12. Versões do ambiente Ruby on Rails
+
+**Decisão:** utilizar Ruby 3.4.13 e Ruby on Rails 8.1.4.1.
+
+**Justificativa:**
+- Estabelecer versões fixas para o ambiente de desenvolvimento.
+- Garantir maior previsibilidade na instalação das dependências.
+- Facilitar a reprodução do ambiente por meio do Docker.
+- Evitar diferenças de comportamento entre máquinas.
+
+As versões deverão ser declaradas explicitamente na configuração Docker do projeto.
+
 ## 4. Tecnologias previstas
 
 ### 4.1. Nokogiri
@@ -201,7 +213,6 @@ As seguintes questões precisam ser investigadas antes ou durante a implementaç
 - Quais dados estarão efetivamente disponíveis na fonte?
 - Existem limitações de autenticação ou condições específicas de uso?
 - Qual estratégia será utilizada para executar as coletas diárias?
-- Qual versão do Ruby e do Rails será adotada?
 - Quais cidades serão consideradas parte da região de Campinas?
 - Qual estratégia de implantação em produção será utilizada?
 - Quais configurações específicas serão necessárias para os ambientes de desenvolvimento, teste e produção?
