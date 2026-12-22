@@ -177,6 +177,90 @@ O ambiente deverá permitir executar a aplicação e os testes sem instalar Ruby
 
 As versões deverão ser declaradas explicitamente na configuração Docker do projeto.
 
+### 3.13. Controle de versão e fluxo de desenvolvimento
+
+**Decisão:** utilizar Git e GitHub com um fluxo de trabalho baseado no Git Flow simplificado.
+
+**Objetivos:**
+- Manter o histórico de desenvolvimento organizado.
+- Isolar funcionalidades em desenvolvimento.
+- Preservar versões estáveis da aplicação.
+- Facilitar a revisão e validação das alterações.
+
+**Estrutura de branches:**
+
+| Branch | Responsabilidade |
+|---|---|
+| `main` | Manter somente código estável e validado. |
+| `develop` | Integrar funcionalidades em desenvolvimento. |
+| `feature/nome` | Desenvolver novas funcionalidades. |
+| `fix/nome` | Corrigir problemas comuns. |
+| `hotfix/nome` | Corrigir problemas urgentes na versão estável. |
+
+**Regras de utilização:**
+
+- Não desenvolver funcionalidades diretamente na `main`.
+- Criar uma branch específica para cada atividade.
+- Utilizar nomes de branches em inglês, curtos e descritivos.
+- Integrar funcionalidades em `develop` somente após validação.
+- Integrar `develop` em `main` somente quando houver uma versão estável.
+- Preservar o histórico de commits existente.
+- Não criar, excluir ou mesclar branches sem explicar o objetivo e obter autorização.
+
+**Padrão de commits:**
+
+Utilizar Conventional Commits para padronizar as mensagens.
+
+| Tipo | Finalidade |
+|---|---|
+| `feat` | Nova funcionalidade. |
+| `fix` | Correção de problema. |
+| `docs` | Alteração na documentação. |
+| `test` | Criação ou alteração de testes. |
+| `refactor` | Reorganização de código sem alterar comportamento. |
+| `chore` | Manutenção e tarefas gerais. |
+| `style` | Alterações de formatação sem mudança de comportamento. |
+
+Exemplos:
+
+- `feat: adiciona modelo de fontes`
+- `fix: corrige duplicidade de vagas`
+- `docs: atualiza documentação do projeto`
+- `test: adiciona testes para fontes`
+
+**Processo de validação e commit:**
+
+Antes de realizar um commit, deverão ser observadas as seguintes etapas:
+
+1. Concluir uma unidade lógica de trabalho.
+2. Executar os testes pertinentes às alterações.
+3. Revisar os arquivos modificados e verificar possíveis problemas.
+4. Conferir se não existem credenciais, senhas, tokens ou arquivos indevidos.
+5. Registrar as alterações com uma mensagem Conventional Commits adequada.
+
+Os commits deverão ser pequenos e representar mudanças coerentes e verificáveis.
+
+**Processo de integração por Pull Request:**
+
+A integração de funcionalidades desenvolvidas nas branches `feature/*` em `develop` deverá ocorrer por meio de Pull Requests no GitHub.
+
+O processo deverá seguir as seguintes etapas:
+
+1. Desenvolver a funcionalidade em uma branch específica.
+2. Executar os testes e validar as alterações localmente.
+3. Criar um commit com uma mensagem Conventional Commits adequada.
+4. Solicitar autorização expressa antes de publicar a branch no GitHub.
+5. Abrir um Pull Request direcionado à branch `develop`.
+6. Revisar o código, os resultados dos testes e as verificações automatizadas.
+7. Realizar o merge somente após a aprovação e a validação das verificações necessárias.
+
+A integração de `develop` em `main` deverá ocorrer somente quando houver uma versão estável e validada do projeto.
+
+**Publicação no GitHub:**
+
+- A publicação de alterações remotas (`git push`) deverá ocorrer somente mediante autorização expressa do responsável pelo projeto.
+- As integrações entre branches deverão respeitar as regras de validação e autorização estabelecidas.
+
 ## 4. Tecnologias previstas
 
 ### 4.1. Nokogiri
